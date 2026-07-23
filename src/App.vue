@@ -4,5 +4,5 @@ import Toaster from "@/components/ui/toast/Toaster.vue";
 
 <template>
   <router-view />
-  <toaster />
+  <Toaster />
 </template>

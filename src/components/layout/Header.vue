@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useRoute } from "vue-router";
-import { Search, Bell, Plus, Menu } from "lucide-vue-next";
+import { useRoute, useRouter } from "vue-router";
+import { Search, Bell, Plus, Menu, User, Settings, LogOut } from "lucide-vue-next";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const route = useRoute();
+const router = useRouter();
 const emit = defineEmits(["toggle-sidebar"]);
 </script>
 
@@ -89,10 +90,19 @@ const emit = defineEmits(["toggle-sidebar"]);
           </DropdownMenuTrigger>
 
           <DropdownMenuContent align="end" class="w-48">
-            <DropdownMenuItem> Profile </DropdownMenuItem>
-            <DropdownMenuItem> Settings </DropdownMenuItem>
+            <DropdownMenuItem @click="router.push('/profile')" class="cursor-pointer flex items-center gap-2">
+              <User class="w-4 h-4 text-indigo-600" />
+              Profile
+            </DropdownMenuItem>
+            <DropdownMenuItem @click="router.push('/settings')" class="cursor-pointer flex items-center gap-2">
+              <Settings class="w-4 h-4 text-indigo-600" />
+              Settings
+            </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem class="text-red-500"> Logout </DropdownMenuItem>
+            <DropdownMenuItem @click="router.push('/login')" class="text-red-500 cursor-pointer flex items-center gap-2">
+              <LogOut class="w-4 h-4 text-red-500" />
+              Logout
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
